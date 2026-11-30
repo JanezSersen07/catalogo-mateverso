@@ -415,7 +415,8 @@
       "Pico Loro",
       "Pico Rey"
     ],
-    "foto": "imagenes/bombillon-simple-alpaca-bronce.jpg"
+    "foto": "imagenes/bombillon-simple-alpaca-bronce.jpg",
+    "agotado": true
   },
   {
     "id": 33,
