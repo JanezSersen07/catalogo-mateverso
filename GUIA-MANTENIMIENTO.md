@@ -1,5 +1,19 @@
 # Guía de mantenimiento del catálogo Mateverso
 
+## La forma fácil: el administrador (sin abrir el JSON)
+
+Hacé doble clic en `Abrir-Admin-Catalogo.bat` (o `python admin-catalogo.py` en la consola). Se abre http://localhost:5090 con la lista de productos:
+
+- **Editar**: clic en un producto → cambiás nombre, precio, categoría, Agotado / Más pedido / Verano, fotos y variantes.
+- **Nuevo producto**: botón arriba a la derecha. Las fotos se achican solas a 900 px.
+- **Ajustar precios**: aplica un porcentaje (con redondeo) a los productos que estés viendo; filtrá antes por categoría o búsqueda.
+- **Publicar cambios**: sube todo a GitHub (add, commit, pull --rebase y push) y la página se actualiza sola en 1 o 2 minutos.
+
+Los cambios quedan en tu carpeta hasta que publiques. Para deshacer lo no publicado: `git restore productos.json`. Solo funciona en tu computadora (127.0.0.1), la página pública no cambia.
+
+Lo que sigue abajo es la forma manual, por si alguna vez querés editar el JSON a mano.
+
+
 Todo el catálogo sale del archivo `productos.json`. No hay que tocar `app.js`, `index.html` ni `style.css` para cambiar productos o precios.
 
 Después de cualquier cambio, siempre se termina igual (en PowerShell, dentro de la carpeta del repo):
