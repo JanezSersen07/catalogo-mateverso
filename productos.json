@@ -172,7 +172,11 @@
       "Pico Loro",
       "Pico Rey"
     ],
-    "foto": "imagenes/bombillon-cincelado-alpaca-bronce.jpg"
+    "foto": "imagenes/bombillon-cincelado-alpaca-bronce.jpg",
+    "stock": true,
+    "stockVariantes": [
+      "Pico Rey"
+    ]
   },
   {
     "id": 14,
@@ -311,7 +315,8 @@
     "subcategoria": "Mini",
     "precio": 28900,
     "variantes": [],
-    "foto": "imagenes/bombillon-mini-100-alpaca.jpg"
+    "foto": "imagenes/bombillon-mini-100-alpaca.jpg",
+    "stock": true
   },
   {
     "id": 25,
@@ -338,7 +343,11 @@
     "fotosVariantes": {
       "Pico Loro": "imagenes/bombillon-premium-mini--pico-loro.jpg",
       "Pico Rey": "imagenes/bombillon-premium-mini--pico-rey.jpg"
-    }
+    },
+    "stock": true,
+    "stockVariantes": [
+      "Pico Rey"
+    ]
   },
   {
     "id": 27,
@@ -368,7 +377,8 @@
     "subcategoria": "Acero con Pala",
     "precio": 8000,
     "variantes": [],
-    "foto": "imagenes/bombilla-acero-bronce-con-pala.jpg"
+    "foto": "imagenes/bombilla-acero-bronce-con-pala.jpg",
+    "stock": true
   },
   {
     "id": 30,
@@ -402,7 +412,8 @@
     "fotosVariantes": {
       "Pico Loro": "imagenes/bombilla-acero-con-pala--pico-loro.jpg",
       "Pico Rey": "imagenes/bombilla-acero-con-pala--pico-rey.jpg"
-    }
+    },
+    "stock": true
   },
   {
     "id": 32,
@@ -571,7 +582,8 @@
     "subcategoria": "Chaulatas",
     "precio": 8900,
     "variantes": [],
-    "foto": "imagenes/chaulata-yerbero-azucarero-de-cuerina.jpg"
+    "foto": "imagenes/chaulata-yerbero-azucarero-de-cuerina.jpg",
+    "stock": true
   },
   {
     "id": 44,
@@ -2378,5 +2390,53 @@
       "imagenes/grabados/pred-056.jpg",
       "imagenes/grabados/pred-057.jpg"
     ]
+  },
+  {
+    "id": 181,
+    "slug": "imperial-cuero-crudo",
+    "nombre": "Imperial Cuero Crudo",
+    "categoria": "Imperiales",
+    "subcategoria": "Cuero Crudo",
+    "precio": 56000,
+    "variantes": [],
+    "foto": "imagenes/imperial-cuero-crudo.jpg",
+    "stock": true
+  },
+  {
+    "id": 182,
+    "slug": "camionero-cuero-crudo-virola-invertida-doble-aro-de-bronce",
+    "nombre": "Camionero Cuero Crudo Virola Invertida Doble Aro de Bronce",
+    "categoria": "Camioneros",
+    "subcategoria": "Cuero Crudo",
+    "precio": 58000,
+    "variantes": [],
+    "foto": "imagenes/camionero-cuero-crudo-virola-invertida-doble-aro-de-bronce.jpg",
+    "galeria": [
+      "imagenes/camionero-cuero-crudo-virola-invertida-doble-aro-de-bronce.jpg",
+      "imagenes/camionero-cuero-crudo-virola-invertida-doble-aro-de-bronce-2.jpg"
+    ],
+    "stock": true
+  },
+  {
+    "id": 183,
+    "slug": "camionero-repujado-con-base-y-pelotas",
+    "nombre": "Camionero Repujado con Base y Pelotas",
+    "categoria": "Camioneros",
+    "subcategoria": "Base Alpaca y Pelotas Bronce",
+    "precio": 54000,
+    "variantes": [],
+    "foto": "imagenes/camionero-repujado-con-base-y-pelotas.jpg",
+    "stock": true
+  },
+  {
+    "id": 184,
+    "slug": "bombillon-pico-rey-alpaca-bronce",
+    "nombre": "Bombillon Pico Rey Alpaca/Bronce",
+    "categoria": "Bombillas",
+    "subcategoria": "Pico Rey",
+    "precio": 36000,
+    "variantes": [],
+    "foto": "imagenes/bombillon-pico-rey-alpaca-bronce.jpg",
+    "stock": true
   }
 ]
