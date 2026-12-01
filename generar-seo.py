@@ -233,6 +233,8 @@ def main():
                "".join(f"  <url><loc>{escape(u)}</loc><lastmod>{hoy}</lastmod></url>\n" for u in urls) +
                "</urlset>\n")
     (SALIDA / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    # Copia con otro nombre: sirve para volver a enviarlo en Search Console si el primero quedó en "No se ha podido obtener"
+    (SALIDA / "sitemap-catalogo.xml").write_text(sitemap, encoding="utf-8")
 
     indice = SALIDA / "index.html"
     html = indice.read_text(encoding="utf-8")
