@@ -27,7 +27,7 @@ ARCHIVO = RAIZ / "productos.json"
 IMAGENES = RAIZ / "imagenes"
 PUERTO = 5090
 MAX_FOTO = 6 * 1024 * 1024  # 6 MB: el navegador ya la achica a ~900 px antes de enviarla
-CAMPOS_BANDERA = ("verano", "popular", "agotado")
+CAMPOS_BANDERA = ("verano", "popular", "agotado", "stock")
 
 
 class ErrorAdmin(Exception):
@@ -119,6 +119,9 @@ def limpiar(datos, existente=None):
     elif fotos_variantes:
         campos["foto"] = next(iter(fotos_variantes.values()))
     campos["fotosVariantes"] = fotos_variantes
+    # Variantes con stock inmediato: solo se guarda si son unas pocas (vacío = todas)
+    en_stock = [v for v in (datos.get("stockVariantes") or []) if v in variantes]
+    campos["stockVariantes"] = en_stock if (datos.get("stock") is True and 0 < len(en_stock) < len(variantes)) else []
     for bandera in CAMPOS_BANDERA:
         campos[bandera] = datos.get(bandera) is True
     return campos
@@ -134,6 +137,10 @@ def aplicar(producto, campos):
         producto["fotosVariantes"] = campos["fotosVariantes"]
     else:
         producto.pop("fotosVariantes", None)
+    if campos["stockVariantes"]:
+        producto["stockVariantes"] = campos["stockVariantes"]
+    else:
+        producto.pop("stockVariantes", None)
     for bandera in CAMPOS_BANDERA:
         if campos[bandera]:
             producto[bandera] = True
@@ -144,7 +151,7 @@ def aplicar(producto, campos):
 def ordenar_claves(producto):
     """Mantiene el orden de campos de siempre para que el diff de git sea chico."""
     orden = ["id", "slug", "nombre", "categoria", "subcategoria", "precio", "variantes", "foto",
-             "fotosVariantes", "verano", "popular", "agotado", "galeria"]
+             "fotosVariantes", "verano", "popular", "agotado", "stock", "stockVariantes", "galeria"]
     resto = [k for k in producto if k not in orden]
     return {k: producto[k] for k in orden + resto if k in producto}
 
@@ -436,6 +443,7 @@ PAGINA = r"""<!doctype html>
   .foto-bloque { display:flex; gap:14px; align-items:center; margin-bottom:14px; }
   .foto-bloque img, .foto-bloque .vacia { width:84px; height:84px; object-fit:cover; border-radius:8px; background:var(--claro); flex:none; }
   .variante { display:grid; grid-template-columns:44px 1fr auto auto; gap:10px; align-items:center; padding:6px 0; border-top:1px solid var(--linea); }
+  .en-stock { font-size:.8rem; margin-right:6px; white-space:nowrap; }
   .variante:first-child { border-top:0; }
   #aviso { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--verde); color:#f2efe5; padding:10px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:20; max-width:90vw; }
   #aviso.visible { opacity:1; } #aviso.mal { background:var(--error); }
@@ -538,7 +546,7 @@ function dibujar() {
       h("td", {}, h("div", {}, p.nombre), p.variantes.length ? h("div", { clase: "sub" }, p.variantes.length + " variantes") : null),
       h("td", {}, p.categoria, p.subcategoria ? h("div", { clase: "sub" }, p.subcategoria) : null),
       h("td", { clase: "num" }, pesos.format(p.precio)),
-      h("td", {}, p.agotado ? h("span", { clase: "etiqueta agotado" }, "Agotado") : null, p.popular ? h("span", { clase: "etiqueta" }, "Más pedido") : null, p.verano ? h("span", { clase: "etiqueta" }, "Verano") : null));
+      h("td", {}, p.agotado ? h("span", { clase: "etiqueta agotado" }, "Agotado") : null, p.popular ? h("span", { clase: "etiqueta" }, "Más pedido") : null, p.verano ? h("span", { clase: "etiqueta" }, "Verano") : null, p.stock ? h("span", { clase: "etiqueta" }, p.stockVariantes ? "Stock: " + p.stockVariantes.join(", ") : "Stock inmediato") : null));
     return tr;
   }) : [h("tr", {}, h("td", { colspan: "5", clase: "vacio" }, "Ningún producto coincide con la búsqueda."))]));
 }
@@ -568,7 +576,7 @@ function editor(p) {
   const subcategoria = h("input", { type: "text", value: p ? p.subcategoria : "", list: "l-sub" });
   const precio = h("input", { type: "number", min: "0", step: "100", value: p ? p.precio : "", inputmode: "numeric" });
   const bandera = (clave) => h("input", { type: "checkbox", checked: !!(p && p[clave]) });
-  const agotado = bandera("agotado"), popular = bandera("popular"), verano = bandera("verano");
+  const agotado = bandera("agotado"), popular = bandera("popular"), verano = bandera("verano"), stock = bandera("stock");
   const error = h("div", { clase: "error", hidden: true });
 
   // Foto principal
@@ -583,7 +591,7 @@ function editor(p) {
   });
 
   // Variantes: cada una con su nombre y, si quiere, su foto
-  const filas = (p ? p.variantes : []).map((v) => ({ nombre: v, foto: (p.fotosVariantes || {})[v] || null, blob: null }));
+  const filas = (p ? p.variantes : []).map((v) => ({ nombre: v, foto: (p.fotosVariantes || {})[v] || null, blob: null, stock: !p.stockVariantes || p.stockVariantes.includes(v) }));
   const zonaVar = h("div");
   function dibujarVariantes() {
     zonaVar.replaceChildren(...filas.map((f, i) => {
@@ -593,12 +601,15 @@ function editor(p) {
         if (!e.target.files[0]) return;
         try { f.blob = await achicar(e.target.files[0]); dibujarVariantes(); } catch (er) { error.textContent = er.message; error.hidden = false; }
       } });
+      const enStock = h("label", { clase: "en-stock", hidden: !stock.checked, title: "Esta variante está en stock inmediato" },
+        h("input", { type: "checkbox", checked: f.stock, onchange: (e) => { f.stock = e.target.checked; } }), " En stock");
       return h("div", { clase: "variante" }, h("div", {}, mini), input, sel,
-        h("span", {}, h("button", { clase: "boton suave chico", type: "button", onclick: () => sel.click() }, f.foto || f.blob ? "Cambiar foto" : "Poner foto"), " ",
+        h("span", {}, enStock, " ", h("button", { clase: "boton suave chico", type: "button", onclick: () => sel.click() }, f.foto || f.blob ? "Cambiar foto" : "Poner foto"), " ",
           h("button", { clase: "boton peligro chico", type: "button", onclick: () => { filas.splice(i, 1); dibujarVariantes(); } }, "Quitar")));
-    }), filas.length ? null : h("p", { clase: "vacio" }, "Sin variantes (colores, modelos o tamaños)."));
+    }), ...(filas.length ? [] : [h("p", { clase: "vacio" }, "Sin variantes (colores, modelos o tamaños).")]));
   }
   dibujarVariantes();
+  stock.addEventListener("change", dibujarVariantes);
 
   const guardar = h("button", { clase: "boton", type: "button" }, nuevo ? "Crear producto" : "Guardar cambios");
   guardar.addEventListener("click", async () => {
@@ -608,7 +619,8 @@ function editor(p) {
       if (new Set(nombresVar).size !== nombresVar.length) throw new Error("Hay dos variantes con el mismo nombre.");
       const base = () => ({
         nombre: nombre.value, categoria: categoria.value, subcategoria: subcategoria.value, precio: precio.value,
-        agotado: agotado.checked, popular: popular.checked, verano: verano.checked,
+        agotado: agotado.checked, popular: popular.checked, verano: verano.checked, stock: stock.checked,
+        stockVariantes: filas.filter((f) => f.stock && f.nombre.trim()).map((f) => f.nombre.trim()),
       });
       // 1) se crea o se guarda lo básico (así, para un producto nuevo, se conoce su slug)
       let guardado = nuevo
@@ -642,10 +654,10 @@ function editor(p) {
     h("datalist", { id: "l-cat" }, cats.map((c) => h("option", { value: c }))), h("datalist", { id: "l-sub" }, subs.map((s) => h("option", { value: s }))),
     h("label", { clase: "campo" }, "Nombre", nombre),
     h("div", { clase: "fila-campos" }, h("label", { clase: "campo" }, "Categoría", categoria), h("label", { clase: "campo" }, "Subcategoría", subcategoria), h("label", { clase: "campo" }, "Precio (sin puntos ni $)", precio)),
-    h("div", { clase: "casillas" }, h("label", {}, agotado, "Agotado"), h("label", {}, popular, "Más pedido"), h("label", {}, verano, "Sección Verano")),
+    h("div", { clase: "casillas" }, h("label", {}, agotado, "Agotado"), h("label", {}, popular, "Más pedido"), h("label", {}, verano, "Sección Verano"), h("label", {}, stock, "Stock inmediato")),
     h("div", { clase: "campo" }, "Foto principal", h("div", { clase: "foto-bloque" }, vista, sinFoto, archivo)),
     h("div", { clase: "campo" }, "Variantes",
-      zonaVar, h("div", {}, h("button", { clase: "boton suave chico", type: "button", onclick: () => { filas.push({ nombre: "", foto: null, blob: null }); dibujarVariantes(); } }, "Agregar variante"))),
+      zonaVar, h("div", {}, h("button", { clase: "boton suave chico", type: "button", onclick: () => { filas.push({ nombre: "", foto: null, blob: null, stock: true }); dibujarVariantes(); } }, "Agregar variante"))),
   ], pie);
   nombre.focus();
 }

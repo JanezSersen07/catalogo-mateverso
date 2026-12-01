@@ -929,6 +929,25 @@ input {
   border-radius: 999px;
 }
 
+/* Filtro y etiqueta de "Stock inmediato" */
+.categoria-boton[data-categoria="Stock"]:not([aria-pressed="true"]) {
+  border-color: var(--verde);
+}
+
+.etiqueta-stock {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 1;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--verde);
+  border-radius: 999px;
+}
+
 /* Botón fijo de consultas por WhatsApp (sube cuando aparece "Mi pedido") */
 .boton-consulta {
   position: fixed;

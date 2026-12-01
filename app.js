@@ -59,13 +59,16 @@ function cargarCategorias() {
   const hayVerano = productos.some((producto) => producto.verano === true);
   // Si algún producto tiene "popular": true, aparece el filtro "Más pedidos"
   const hayPopulares = productos.some((producto) => producto.popular === true);
+  // Si algún producto tiene "stock": true, aparece el filtro "Stock inmediato"
+  const hayStock = productos.some((producto) => producto.stock === true && !producto.agotado);
   const especiales = [];
+  if (hayStock) especiales.push("Stock");
   if (hayPopulares) especiales.push("Populares");
   if (hayVerano) especiales.push("Verano");
   const lista = ["todas", ...especiales, ...categorias];
 
   const botones = lista.map((categoria) => {
-    const textos = { todas: "Todas", Populares: "Más pedidos" };
+    const textos = { todas: "Todas", Populares: "Más pedidos", Stock: "Stock inmediato" };
     const texto = textos[categoria] || categoria;
     const activo = categoria === categoriaActiva;
     return `<button type="button" class="categoria-boton" data-categoria="${categoria}" aria-pressed="${activo}">${texto}</button>`;
@@ -93,7 +96,8 @@ function filtrarProductos() {
       categoria === "todas" ||
       producto.categoria === categoria ||
       (categoria === "Verano" && producto.verano === true) ||
-      (categoria === "Populares" && producto.popular === true);
+      (categoria === "Populares" && producto.popular === true) ||
+      (categoria === "Stock" && producto.stock === true && !producto.agotado);
 
     return coincideTexto && coincideCategoria;
   });
@@ -190,6 +194,7 @@ function crearTarjeta(producto) {
         ${crearImagen(foto, producto.nombre)}
         ${agotado ? `<span class="etiqueta-agotado">Agotado</span>` : ""}
         ${!agotado && producto.popular ? `<span class="etiqueta-popular">Más pedido</span>` : ""}
+        ${!agotado && producto.stock ? `<span class="etiqueta-stock">Stock inmediato${textoStockVariantes(producto)}</span>` : ""}
       </div>
       <div class="info">
         <span class="categoria">${producto.subcategoria || producto.categoria}</span>
@@ -202,6 +207,13 @@ function crearTarjeta(producto) {
       </div>
     </article>
   `;
+}
+
+// ---------- Stock inmediato: si es solo de algunas variantes, se aclaran ----------
+function textoStockVariantes(producto) {
+  return producto.stockVariantes && producto.stockVariantes.length
+    ? `: ${producto.stockVariantes.join(", ")}`
+    : "";
 }
 
 // ---------- Mostrar en pantalla (con map) ----------

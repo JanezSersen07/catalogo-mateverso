@@ -5,6 +5,7 @@
 Hacé doble clic en `Abrir-Admin-Catalogo.bat` (o `python admin-catalogo.py` en la consola). Se abre http://localhost:5090 con la lista de productos:
 
 - **Editar**: clic en un producto → cambiás nombre, precio, categoría, Agotado / Más pedido / Verano, fotos y variantes.
+- **Stock inmediato**: tildá la casilla en el producto y aparece en el filtro "Stock inmediato" del catálogo. Si el producto tiene variantes, destildá "En stock" en las que no tenés. Cuando se vende, destildala (o tildá Agotado).
 - **Nuevo producto**: botón arriba a la derecha. Las fotos se achican solas a 900 px.
 - **Ajustar precios**: aplica un porcentaje (con redondeo) a los productos que estés viendo; filtrá antes por categoría o búsqueda.
 - **Publicar cambios**: sube todo a GitHub (add, commit, pull --rebase y push) y la página se actualiza sola en 1 o 2 minutos.

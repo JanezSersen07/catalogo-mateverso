@@ -92,6 +92,9 @@ def pagina_producto(p, todos):
         insignias += '<span class="insignia popular">Más pedido</span>'
     if p.get("verano"):
         insignias += '<span class="insignia verano">Verano</span>'
+    if p.get("stock") and not agotado:
+        sv = p.get("stockVariantes") or []
+        insignias += '<span class="insignia stock">Stock inmediato' + (": " + escape(", ".join(sv)) if sv else "") + '</span>'
 
     if agotado:
         acciones = (f'<a class="boton principal" id="enlace-wa" target="_blank" rel="noopener noreferrer" '
