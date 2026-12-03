@@ -395,7 +395,11 @@
     "fotosVariantes": {
       "Pico Loro": "imagenes/bombilla-acero-cano-trenzado-con-pala--pico-loro.jpg",
       "Pico Rey": "imagenes/bombilla-acero-cano-trenzado-con-pala--pico-rey.jpg"
-    }
+    },
+    "stock": true,
+    "stockVariantes": [
+      "Pico Loro"
+    ]
   },
   {
     "id": 31,
