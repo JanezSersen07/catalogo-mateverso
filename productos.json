@@ -2428,7 +2428,7 @@
     "precio": 54000,
     "variantes": [],
     "foto": "imagenes/camionero-repujado-con-base-y-pelotas.jpg",
-    "stock": true
+    "agotado": true
   },
   {
     "id": 184,
