@@ -159,7 +159,8 @@
       "Pico Loro",
       "Pico Rey"
     ],
-    "foto": "imagenes/bombillon-doble-aro-alpaca-bronce.jpg"
+    "foto": "imagenes/bombillon-doble-aro-alpaca-bronce.jpg",
+    "agotado": true
   },
   {
     "id": 13,
@@ -173,10 +174,7 @@
       "Pico Rey"
     ],
     "foto": "imagenes/bombillon-cincelado-alpaca-bronce.jpg",
-    "stock": true,
-    "stockVariantes": [
-      "Pico Rey"
-    ]
+    "agotado": true
   },
   {
     "id": 14,
