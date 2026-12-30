@@ -115,7 +115,9 @@
     "subcategoria": "Camionero Alg",
     "precio": 16900,
     "variantes": [],
-    "foto": "imagenes/algarrobo-camionero.jpg"
+    "foto": "imagenes/algarrobo-camionero.jpg",
+    "popular": true,
+    "stock": true
   },
   {
     "id": 11,
@@ -651,7 +653,9 @@
     "subcategoria": "1 kg",
     "precio": 13500,
     "variantes": [],
-    "foto": "imagenes/yerba-baldo-1kg.jpg"
+    "foto": "imagenes/yerba-baldo-1kg.jpg",
+    "popular": true,
+    "stock": true
   },
   {
     "id": 49,
@@ -722,7 +726,9 @@
     "subcategoria": "1 kg",
     "precio": 9900,
     "variantes": [],
-    "foto": "imagenes/yerba-barao-1kg.jpg"
+    "foto": "imagenes/yerba-barao-1kg.jpg",
+    "popular": true,
+    "stock": true
   },
   {
     "id": 56,
@@ -752,7 +758,9 @@
     "subcategoria": "500 gr",
     "precio": 5900,
     "variantes": [],
-    "foto": "imagenes/yerba-verdecita-500gr.jpg"
+    "foto": "imagenes/yerba-verdecita-500gr.jpg",
+    "popular": true,
+    "stock": true
   },
   {
     "id": 59,
@@ -760,9 +768,11 @@
     "nombre": "Yerba Reí Verde Premium Export 500gr",
     "categoria": "Yerbas",
     "subcategoria": "500 gr",
-    "precio": 8900,
+    "precio": 7000,
     "variantes": [],
-    "foto": "imagenes/yerba-rei-verde-premium-export-500gr.jpg"
+    "foto": "imagenes/yerba-rei-verde-premium-export-500gr.jpg",
+    "popular": true,
+    "stock": true
   },
   {
     "id": 60,
@@ -1679,9 +1689,14 @@
     ],
     "foto": "imagenes/imperial-guarda-de-alpaca--negro.jpg",
     "fotosVariantes": {
-      "Marrón": "imagenes/imperial-guarda-de-alpaca--marron.jpg",
-      "Negro": "imagenes/imperial-guarda-de-alpaca--negro.jpg"
-    }
+      "Negro": "imagenes/imperial-guarda-de-alpaca--negro.jpg",
+      "Marrón": "imagenes/imperial-guarda-de-alpaca--marron.jpg"
+    },
+    "popular": true,
+    "stock": true,
+    "stockVariantes": [
+      "Negro"
+    ]
   },
   {
     "id": 179,
